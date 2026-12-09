@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Line</title>
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- القائمة الجانبية: روابط الصفحات، والملف الشخصي، وتسجيل الخروج. -->
+<nav id="navbar" class="hidden">
+  <div class="nav-inner">
+    <a class="logo" href="#home">🎓 Skill Line</a>
+    <ul>
+      <li><a href="#profile" data-link="profile"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5"/></svg></span><span class="nav-label">My Profile</span></a></li>
+      <li><a href="#home" data-link="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span class="nav-label">Home</span></a></li>
+      <li><a href="#services" data-link="services"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><span class="nav-label">Services</span></a></li>
+      <li><a href="#how" data-link="how"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-label">How It Works</span></a></li>
+      <li><a href="#add" data-link="add"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="nav-label">Offer a Service</span></a></li>
+      <li><a href="#request" data-link="request"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/><path d="M5 5v14h14"/></svg></span><span class="nav-label">Request</span></a></li>
+      <li><a href="#about" data-link="about"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="nav-label">About</span></a></li>
+      <li><a href="#contact" data-link="contact"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="nav-label">Contact</span></a></li>
+      <li><a href="#" class="logout" id="logoutBtn"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg></span><span class="nav-label">Sign Out</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- صفحة البداية: يختار الزائر تسجيل الدخول أو إنشاء حساب. -->
+  <section class="page hidden" id="welcome">
+    <div class="form-box welcome-box">
+      <div class="brand">🎓 Skill Line</div>
+      <h2>Welcome to Skill Line</h2>
+      <p class="desc welcome-copy">A student marketplace to share skills and find the help you need.</p>
+      <div class="welcome-actions">
+        <a class="btn" href="#login">Login</a>
+        <a class="btn btn-secondary" href="#register">Create Account</a>
+      </div>
+    </div>
+  </section>
+  <!-- صفحة إنشاء الحساب: تجمع الاسم والبريد وكلمة المرور قبل فتح الصفحة الرئيسية. -->
+  <section class="page hidden auth-screen" id="register">
+    <div class="auth-scene">
+      <div class="auth-glow glow-one"></div><div class="auth-glow glow-two"></div>
+      <div class="glass-auth-card register-card">
+        <a class="auth-brand" href="#login"><span class="brand-mark">S</span> Skill Line</a>
+        <p class="auth-eyebrow">STUDENT COMMUNITY</p>
+        <h1>Create Account</h1>
+        <p class="auth-subtitle">Join Skill Line and discover skills, courses, and services around you.</p>
+        <form id="registerForm" novalidate>
+          <label for="reg-name">Full Name</label>
+          <div class="auth-input-wrap"><span>♙</span><input type="text" id="reg-name" name="name" placeholder="Your full name" autocomplete="name" required></div>
+          <label for="reg-email">Email Address</label>
+          <div class="auth-input-wrap"><span>✉</span><input type="email" id="reg-email" name="email" placeholder="name@example.com" autocomplete="email" required></div>
+          <div class="password-fields">
+            <div><label for="reg-pass">Password</label><div class="auth-input-wrap"><span>▣</span><input type="password" id="reg-pass" name="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required></div></div>
+            <div><label for="reg-confirm">Confirm Password</label><div class="auth-input-wrap"><span>▣</span><input type="password" id="reg-confirm" name="confirm" placeholder="Repeat password" minlength="6" autocomplete="new-password" required></div></div>
+          </div>
+          <label class="terms-row"><input type="checkbox" name="terms" required><span>I agree to the Terms and Privacy Policy</span></label>
+          <p class="error"></p>
+          <button class="auth-submit" type="submit">Create Account <span>→</span></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#login">Sign in</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة تسجيل الدخول: تتحقق من حساب محفوظ في المتصفح. -->
+  <section class="page hidden auth-screen" id="login">
+    <div class="auth-scene">
+      <div class="auth-glow glow-one"></div><div class="auth-glow glow-two"></div>
+      <div class="glass-auth-card login-card-v3">
+        <a class="auth-brand" href="#login"><span class="brand-mark">S</span> Skill Line</a>
+        <p class="auth-eyebrow">STUDENT COMMUNITY</p>
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to explore skills, courses, and services around you.</p>
+        <form id="loginForm" novalidate>
+          <label for="log-email">Email Address</label>
+          <div class="auth-input-wrap"><span>✉</span><input type="email" id="log-email" name="email" placeholder="name@example.com" autocomplete="email" required></div>
+          <label for="log-pass">Password</label>
+          <div class="auth-input-wrap"><span>▣</span><input type="password" id="log-pass" name="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+          <p class="error"></p>
+          <button class="auth-submit" type="submit">Sign In <span>→</span></button>
+        </form>
+        <p class="auth-switch">New to Skill Line? <a href="#register">Create an account</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- الصفحة الرئيسية: تعرض ملخص المنصة والإحصائيات والمجالات. -->
+  <section class="page hidden" id="home">
+    <div class="wrap">
+      <div class="hero">
+        <h1>Welcome to Skill Line</h1>
+        <p>Your campus marketplace for sharing skills and finding reliable student services.</p>
+        <div class="search-box">
+          <input type="text" id="heroSearch" placeholder="Search for a service...">
+          <button type="button" id="heroBtn">Search</button>
+        </div>
+      </div>
+      <section class="dashboard-home">
+        <div class="dashboard-header">
+          <div>
+            <p class="dashboard-kicker">SKILL LINE OVERVIEW</p>
+            <h2 id="dashboardWelcome">Welcome back</h2>
+          </div>
+          <div class="dashboard-actions">
+            <a class="btn btn-secondary" href="#services">Browse Services</a>
+            <a class="btn" href="#add">+ Offer a Service</a>
+          </div>
+        </div>
+        <div class="grid dashboard-stats">
+          <article class="card stat-card"><div class="stat-icon">◇</div><p class="stat-label">Available Services</p><strong id="statServices">0</strong><span class="stat-note">Listed across Skill Line</span></article>
+          <article class="card stat-card"><div class="stat-icon">＋</div><p class="stat-label">Your Listings</p><strong id="statMyServices">0</strong><span class="stat-note">Services you have offered</span></article>
+          <article class="card stat-card"><div class="stat-icon">▦</div><p class="stat-label">Categories</p><strong id="statCategories">0</strong><span class="stat-note">Areas to learn and share</span></article>
+          <article class="card stat-card"><div class="stat-icon">♙</div><p class="stat-label">Student Providers</p><strong id="statProviders">0</strong><span class="stat-note">Students sharing their skills</span></article>
+          <article class="card stat-card"><div class="stat-icon">★</div><p class="stat-label">Average Rating</p><strong id="statRating">0.0</strong><span class="stat-note">Across listed services</span></article>
+          <article class="card stat-card"><div class="stat-icon">◎</div><p class="stat-label">Learning Courses</p><strong id="statCourses">0</strong><span class="stat-note">Courses available to explore</span></article>
+        </div>
+        <div class="dashboard-panels">
+          <section class="card chart-panel">
+            <div class="panel-heading"><h3>Services by Category</h3><span>Current listings</span></div>
+            <div class="category-chart" id="categoryChart"></div>
+          </section>
+          <section class="card about-panel">
+            <div class="panel-heading"><h3>Skill Line Community</h3><span>Marketplace snapshot</span></div>
+            <div class="community-visual">
+              <div class="community-donut"><span id="communityTotal">0<strong>Listings</strong></span></div>
+              <div class="community-legend">
+                <p><i class="legend-dot dot-blue"></i>Courses <b id="communityCourses">0</b></p>
+                <p><i class="legend-dot dot-cyan"></i>Services <b id="communityServices">0</b></p>
+                <p><i class="legend-dot dot-orange"></i>Skill areas <b id="communityAreas">0</b></p>
+              </div>
+            </div>
+            <p>Skill Line helps students share skills, discover useful courses, and find support from their campus community.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- صفحة الخدمات: البحث في الدروس والخدمات وتصفيتها حسب المجال. -->
+  <section class="page hidden" id="services">
+    <div class="wrap">
+      <h2 class="title">All Services</h2>
+      <div class="filters">
+        <input type="text" id="search" placeholder="Search by name or category...">
+        <select id="category"></select>
+      </div>
+      <div class="grid" id="list"></div>
+    </div>
+  </section>
+
+  <!-- صفحة التفاصيل: تعرض بيانات الخدمة المختارة. -->
+  <section class="page hidden" id="details">
+    <div class="wrap">
+      <h2 class="title">Service Details</h2>
+      <div id="detail"></div>
+    </div>
+  </section>
+
+  <!-- صفحة الطلب: يرسل الطالب طلبًا بخصوص خدمة مختارة. -->
+  <section class="page hidden" id="request">
+    <div class="form-box">
+      <h2>Request a Service</h2>
+      <form id="requestForm" novalidate>
+        <label for="req-service">Service</label>
+        <select id="req-service" name="service" required></select>
+        <label for="req-name">Your Name</label>
+        <input type="text" id="req-name" name="name" required>
+        <label for="req-msg">Message</label>
+        <textarea id="req-msg" name="message" rows="4" required></textarea>
+        <button type="submit">Send Request</button>
+        <p class="success hidden">✅ Your request has been sent successfully!</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- صفحة الملف الشخصي: صورة اختيارية وبيانات الحساب وتغيير كلمة المرور. -->
+  <section class="page hidden" id="profile">
+    <div class="wrap">
+      <h2 class="title">My Profile</h2>
+      <div class="card profile-card profile-card-vertical">
+        <label class="photo-upload" for="profilePhotoInput">
+          <img id="profilePhotoPreview" class="profile-photo hidden" alt="Profile photo">
+          <span id="profileInitials" class="profile-avatar">S</span>
+          <span class="photo-upload-text">＋ Add a profile photo</span>
+        </label>
+        <input id="profilePhotoInput" class="photo-file-input" type="file" accept="image/*">
+        <h2 id="profileName">Student</h2>
+        <p id="profileEmail" class="profile-email"></p>
+        <div class="profile-divider"></div>
+        <h3 class="password-heading">Change Password</h3>
+        <form id="changePasswordForm" novalidate>
+          <label for="new-password">New Password</label>
+          <input type="password" id="new-password" name="newPassword" minlength="6" required>
+          <label for="confirm-new-password">Confirm New Password</label>
+          <input type="password" id="confirm-new-password" name="confirmNewPassword" minlength="6" required>
+          <p class="error"></p>
+          <p class="success hidden">Password updated successfully.</p>
+          <button type="submit">Update Password</button>
+        </form>
+        <p class="member-badge">Skill Line Member</p>
+      </div>
+    </div>
+  </section>
+  <!-- صفحة من نحن: نبذة عن Skill Line وأعضاء الفريق. -->
+  <section class="page hidden" id="about">
+    <div class="wrap">
+      <h2 class="title">About Us</h2>
+      <div class="card">
+        <p>Skill Line is a marketplace built for students of Borg El Arab Technological University. Students can offer their skills and find help from classmates in one place.</p>
+      </div>
+      <h2 class="title">Our Team</h2>
+      <div class="grid">
+        <div class="card team-card"><div class="team-initials">AE</div><h3>Abdelrhman Elsayed</h3><p class="desc">Head Skill Line Team</p></div>
+        <div class="card team-card"><div class="team-initials">SM</div><h3>Saad Mohamed</h3><p class="desc">Skill Line Team</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة التواصل: نموذج لكتابة رسالة. -->
+  <section class="page hidden" id="contact">
+    <div class="form-box">
+      <h2>Contact Us</h2>
+      <form id="contactForm" novalidate>
+        <label for="con-name">Name</label>
+        <input type="text" id="con-name" name="name" required>
+        <label for="con-email">Email</label>
+        <input type="email" id="con-email" name="email" required>
+        <label for="con-msg">Message</label>
+        <textarea id="con-msg" name="message" rows="4" required></textarea>
+        <button type="submit">Send</button>
+        <p class="success hidden">✅ Your message has been sent!</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- صفحة طريقة الاستخدام: خطوات البحث وطلب الخدمة. -->
+  <section class="page hidden" id="how">
+    <div class="wrap">
+      <h2 class="title">How It Works</h2>
+      <div class="grid">
+        <div class="card"><div class="step-num">1</div><h3>Search</h3><p class="desc">Browse services or search by name or category.</p></div>
+        <div class="card"><div class="step-num">2</div><h3>Details</h3><p class="desc">Check the service name, description and price.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Request</h3><p class="desc">Send a request using the request form.</p></div>
+        <div class="card"><div class="step-num">4</div><h3>Get it done</h3><p class="desc">Send a request and agree on the service details with the student.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة إضافة خدمة: ينشر المستخدم خدمة جديدة في مجال محدد. -->
+  <section class="page hidden" id="add">
+    <div class="form-box">
+      <h2>Offer a Service</h2>
+      <form id="addForm" novalidate>
+        <label for="add-title">Service Name</label>
+        <input type="text" id="add-title" name="title" required>
+        <label for="add-cat">Category</label>
+        <select id="add-cat" name="category" required></select>
+        <label for="add-price">Price (EGP)</label>
+        <input type="number" id="add-price" name="price" min="1" required>
+        <label for="add-desc">Description</label>
+        <textarea id="add-desc" name="description" rows="3" required></textarea>
+        <button type="submit">Add Service</button>
+        <p class="success hidden">✅ Service added! You can see it in the Services page.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer> Skill line - by Abdelrhman Elsayed </footer>
+
+
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
